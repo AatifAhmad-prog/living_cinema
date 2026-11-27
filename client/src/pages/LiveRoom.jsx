@@ -182,15 +182,16 @@ export default function LiveRoom() {
         await api(`/api/rooms/${encodeURIComponent(code)}/join`, {
           method: 'POST'
         });
-        if (!active) return;
-        liveSocket = io({
-          auth: {
-            token: getAccessToken(),
-            code
-          },
-          reconnection: true,
-          reconnectionAttempts: 12
-        });
+        if (!active) return;  
+        liveSocket = io(import.meta.env.VITE_SOCKET_URL || undefined, {
+        auth: {
+          token: getAccessToken(),
+          code
+        },
+        reconnection: true,
+        reconnectionAttempts: 12
+  });
+
         setSocket(liveSocket);
         liveSocket.on('connect', () => {
           setConnected(true);
